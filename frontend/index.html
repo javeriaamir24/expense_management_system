@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espresso Ledger · Sign In</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="coffee-ambient" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <main class="auth-shell">
+    <section class="auth-card animate-in">
+      <div class="auth-brand">
+        <div class="coffee-logo" aria-hidden="true">
+          <div class="steam-wrap">
+            <span class="steam-wisp"></span>
+            <span class="steam-wisp"></span>
+            <span class="steam-wisp"></span>
+          </div>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Espresso Ledger</h1>
+          <p class="auth-subtitle">Warm, intelligent expense &amp; budget management</p>
+        </div>
+      </div>
+
+      <div class="demo-pills" aria-label="Quick demo login fill">
+        <button type="button" class="demo-chip" data-email="admin@test.com" data-pass="pass123">Fill Admin Demo</button>
+        <button type="button" class="demo-chip" data-email="emp1@test.com" data-pass="pass123">Fill Employee Demo</button>
+      </div>
+
+      <form id="loginForm">
+        <label class="field">
+          <span class="field-label">Email Address</span>
+          <input id="email" type="email" placeholder="you@company.com" required autocomplete="email">
+        </label>
+
+        <label class="field">
+          <span class="field-label">Password</span>
+          <div class="input-wrap">
+            <input id="password" type="password" placeholder="Enter your password" required autocomplete="current-password">
+            <button type="button" id="togglePassword" class="toggle-pass" aria-label="Show password">Show</button>
+          </div>
+        </label>
+
+        <button type="submit" class="btn-primary">Brew My Workspace →</button>
+      </form>
+
+      <p id="message" class="status-banner" role="status" style="margin-top: 1rem;"></p>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

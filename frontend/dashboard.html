@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espresso Ledger · Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="coffee-ambient" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <main class="app-container">
+    <header class="topbar animate-in" style="--delay:0">
+      <div class="brand-cluster">
+        <div class="coffee-logo" aria-hidden="true">
+          <div class="steam-wrap">
+            <span class="steam-wisp"></span>
+            <span class="steam-wisp"></span>
+            <span class="steam-wisp"></span>
+          </div>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="welcome">Dashboard</h1>
+          <div class="brand-sub">
+            <span>Espresso Ledger</span>
+            <span id="roleBadge" class="role-pill">Member</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="openAiBtn" class="btn-accent btn-sm">✦ Ask Barista AI</button>
+        <button type="button" id="logout" class="btn-ghost btn-sm">Log out</button>
+      </div>
+    </header>
+
+    <p id="message" class="status-banner" role="status"></p>
+
+    <section class="kpi-grid animate-in" style="--delay:1" aria-label="Financial Overview">
+      <article class="kpi-card espresso-card">
+        <div class="kpi-label">Remaining Reserves</div>
+        <div class="kpi-value" id="kpiRemaining">—</div>
+        <div class="kpi-sub" id="kpiCatCount">Across active categories</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Approved Spend</div>
+        <div class="kpi-value" id="kpiApproved">—</div>
+        <div class="kpi-sub" id="kpiApprovedCount">Cleared transactions</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Pending Queue</div>
+        <div class="kpi-value" id="kpiPending">—</div>
+        <div class="kpi-sub" id="kpiPendingCount">Awaiting review</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">AI Budget Health</div>
+        <div class="kpi-value" id="kpiHealth">—</div>
+        <div class="kpi-sub" id="kpiHealthLabel">Analyzing roast balance…</div>
+      </article>
+    </section>
+
+    <section class="panel ai-panel animate-in" style="--delay:2" id="aiInsightsPanel">
+      <div class="panel-head">
+        <div>
+          <h2>✦ Barista AI Financial Insights</h2>
+          <p class="panel-sub" id="aiSummary">Brewing live insights from your MongoDB expense stream…</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:.5rem;">
+          <span class="ai-badge" id="aiScoreBadge">Score: —</span>
+          <button type="button" id="refreshAiBtn" class="btn-ghost btn-sm" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.22);">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="insights-grid" id="aiInsightsGrid"></div>
+    </section>
+
+    <section class="panel animate-in" style="--delay:3">
+      <div class="panel-head">
+        <div>
+          <h2>Budgets Left</h2>
+          <span class="panel-sub">Real-time category reserves &amp; capacity bars</span>
+        </div>
+        <button type="button" id="toggleNewCategoryBtn" class="btn-accent btn-sm" hidden>+ New Category</button>
+      </div>
+      <form id="newCategoryForm" class="new-cat-form" hidden>
+        <input id="newCatName" type="text" placeholder="Category name (e.g. Marketing)" required>
+        <input id="newCatBudget" type="number" min="0" placeholder="Initial budget (Rs)" required>
+        <button type="submit" class="btn-sm">Create Category</button>
+      </form>
+      <ul id="budgets" class="budget-grid"></ul>
+    </section>
+
+    <div class="split-grid animate-in" style="--delay:4">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Add an Expense</h2>
+            <span class="panel-sub">Use AI Magic Fill or enter details manually</span>
+          </div>
+        </div>
+
+        <div class="magic-box">
+          <div class="magic-label">
+            <span>✦ AI Smart Expense Parser</span>
+            <span>Natural Language</span>
+          </div>
+          <div class="magic-row">
+            <input id="aiParseInput" type="text" placeholder="e.g. Team coffee &amp; pastries 1850 yesterday">
+            <button type="button" id="aiParseBtn" class="btn-accent btn-sm">Parse</button>
+          </div>
+          <div id="aiParseStatus" class="magic-hint">Try: "Uber to airport 3200 today" or "Office printer toner 4.5k"</div>
+        </div>
+
+        <form id="expenseForm" class="expense-form-stack">
+          <label class="field" style="margin:0;">
+            <span class="field-label">Expense Title</span>
+            <input id="title" placeholder="e.g. Client Coffee Meeting" required>
+            <div id="aiCategoryHint" hidden></div>
+          </label>
+
+          <div class="form-row-2">
+            <label class="field" style="margin:0;">
+              <span class="field-label">Amount (Rs)</span>
+              <input id="amount" type="number" min="1" placeholder="1500" required>
+            </label>
+            <label class="field" style="margin:0;">
+              <span class="field-label">Date</span>
+              <input id="date" type="date" required>
+            </label>
+          </div>
+
+          <label class="field" style="margin:0;">
+            <span class="field-label">Category</span>
+            <div id="categoryPills" class="cat-picker-pills" role="group" aria-label="Quick select category"></div>
+            <div class="select-wrap">
+              <select id="category" required>
+                <option value="" disabled selected>Loading categories…</option>
+              </select>
+            </div>
+            <div id="categoryBudgetNote" class="magic-hint"></div>
+          </label>
+
+          <button type="submit" class="btn-primary">Submit Expense</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Expenses Ledger</h2>
+            <span class="panel-sub">Sorted newest first · 10 per page</span>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter expenses by status">
+            <button type="button" class="pill-btn active" data-status="">All</button>
+            <button type="button" class="pill-btn" data-status="pending">Pending</button>
+            <button type="button" class="pill-btn" data-status="approved">Approved</button>
+          </div>
+        </div>
+
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar">
+          <button type="button" id="prev" class="btn-ghost btn-sm">← Previous</button>
+          <span id="page" class="page-label">Page 1</span>
+          <button type="button" id="next" class="btn-ghost btn-sm">Next →</button>
+        </div>
+      </section>
+    </div>
+
+    <section id="report" class="panel animate-in" style="--delay:5" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>Approved Spending by Category</h2>
+          <span class="panel-sub">MongoDB aggregation pipeline breakdown</span>
+        </div>
+      </div>
+      <ul id="totals" class="report-list"></ul>
+    </section>
+  </main>
+
+  <!-- Floating Barista AI Chat -->
+  <button type="button" id="aiFab" class="ai-fab" aria-label="Open Barista AI Assistant">✦ Barista AI</button>
+
+  <aside id="aiDrawer" class="ai-drawer" hidden aria-label="Barista AI Assistant">
+    <div class="ai-drawer-head">
+      <div>
+        <strong style="font-family:'Fraunces',serif; font-size:1.05rem;">✦ Barista AI</strong>
+        <div style="font-size:0.74rem; opacity:0.8;">Live Expense &amp; Budget Copilot</div>
+      </div>
+      <button type="button" id="closeAiBtn" class="btn-ghost btn-sm" style="background:rgba(255,255,255,0.14); color:#fff; border:none;">✕</button>
+    </div>
+
+    <div id="aiMessages" class="ai-messages">
+      <div class="chat-bubble bot">
+        Welcome to Espresso Ledger! Ask me about your category budgets, pending risks, spending trends, or say <em>"Add expense: Coffee 1200"</em>.
+      </div>
+    </div>
+
+    <div id="aiPromptPills" class="ai-prompts"></div>
+
+    <form id="aiChatForm" class="ai-input-bar">
+      <input id="aiChatInput" type="text" placeholder="Ask about budgets or spending…" autocomplete="off">
+      <button type="submit" class="btn-accent btn-sm">Send</button>
+    </form>
+  </aside>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
